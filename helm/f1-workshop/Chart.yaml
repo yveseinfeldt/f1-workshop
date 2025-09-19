@@ -1,0 +1,17 @@
+apiVersion: v2
+name: f1-workshop
+description: A Formula 1 Car Setup and Lap Time Visualization Workshop Application
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - f1
+  - workshop
+  - kubernetes
+  - containers
+home: https://github.com/your-org/f1-workshop
+sources:
+  - https://github.com/your-org/f1-workshop
+maintainers:
+  - name: Workshop Team
+    email: team@workshop.com

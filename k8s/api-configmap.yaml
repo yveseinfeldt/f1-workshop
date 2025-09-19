@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: f1-workshop
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  CONNECTION_STRING: "Host=postgres-service;Database=f1workshop;Username=f1user;Password=f1pass"

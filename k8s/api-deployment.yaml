@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: f1-api
+  namespace: f1-workshop
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: f1-api
+  template:
+    metadata:
+      labels:
+        app: f1-api
+    spec:
+      containers:
+      - name: f1-api
+        image: f1-api:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: api-config
+              key: ASPNETCORE_ENVIRONMENT
+        - name: CONNECTION_STRING
+          valueFrom:
+            configMapKeyRef:
+              name: api-config
+              key: CONNECTION_STRING
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/carsetups
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /api/carsetups
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5

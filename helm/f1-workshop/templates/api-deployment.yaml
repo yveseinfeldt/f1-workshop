@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: f1-api
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: {{ .Values.replicaCount.api }}
+  selector:
+    matchLabels:
+      app: f1-api
+  template:
+    metadata:
+      labels:
+        app: f1-api
+    spec:
+      containers:
+      - name: f1-api
+        image: "{{ .Values.image.api.repository }}:{{ .Values.image.api.tag }}"
+        imagePullPolicy: {{ .Values.image.api.pullPolicy }}
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: api-config
+              key: ASPNETCORE_ENVIRONMENT
+        - name: CONNECTION_STRING
+          valueFrom:
+            configMapKeyRef:
+              name: api-config
+              key: CONNECTION_STRING
+        resources:
+          {{- toYaml .Values.resources.api | nindent 10 }}
+        livenessProbe:
+          httpGet:
+            path: /api/carsetups
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /api/carsetups
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
